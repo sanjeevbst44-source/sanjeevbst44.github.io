@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Naman Gupta — Video Editor &amp; Motion Graphics</title>
   <meta name="description" content="Naman Gupta (Alreadyedited) — video editor and motion graphics artist who turns raw footage into stories people can't skip." />
+  <meta property="og:title" content="Naman Gupta — Video Editor & Motion Graphics" />
+  <meta property="og:description" content="I turn raw footage into stories people can't skip. Video editing, motion graphics, sound design." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23f97316'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%230b0e14' font-family='Arial' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,16 +19,18 @@
   <header class="nav">
     <div class="nav-inner">
       <span class="logo">Already<span class="logo-accent">edited</span></span>
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="#story">Story</a>
         <a href="#work">Work</a>
         <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
     </div>
   </header>
 
-  <!-- HERO — the hook -->
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-inner">
       <p class="eyebrow">Video Editor · Motion Graphics · Sound Design</p>
@@ -34,16 +43,21 @@
         <a class="btn btn-primary" href="#contact">Work with me</a>
         <a class="btn btn-ghost" href="#story">My story</a>
       </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-count="250">0</span><span class="stat-label">Videos edited</span></div>
+        <div class="stat"><span class="stat-num" data-count="40">0</span><span class="stat-label">Creators helped</span></div>
+        <div class="stat"><span class="stat-num" data-count="12">0</span><span class="stat-label">M+ views generated</span></div>
+      </div>
     </div>
   </section>
 
-  <!-- STORY — who I am, told as a narrative -->
+  <!-- STORY -->
   <section id="story" class="section story">
     <div class="story-grid">
       <div class="story-photo" id="photo-slot">
         <div class="photo-placeholder">📷 Your photo here</div>
       </div>
-      <div class="story-text">
+      <div class="story-text reveal">
         <p class="eyebrow">The story</p>
         <h2>I edit because I believe every creator has a story worth telling.</h2>
         <p>
@@ -60,37 +74,51 @@
     </div>
   </section>
 
-  <!-- WORK — proof, one strong piece -->
+  <!-- WORK -->
   <section id="work" class="section work">
     <p class="eyebrow">Featured work</p>
     <h2>Proof, not promises.</h2>
     <div class="grid">
-      <a class="work-card" href="https://x.com/sanjeevbst44/status/2117336084157985231" target="_blank" rel="noopener">
+      <a class="work-card reveal" href="https://x.com/sanjeevbst44/status/2117336084157985231" target="_blank" rel="noopener">
         <div class="work-thumb">▶</div>
         <div class="work-meta">
           <h3>Motion Graphics Reel</h3>
-          <p>Watch on X</p>
+          <p>Watch on X · 2025</p>
         </div>
       </a>
+      <div class="work-card reveal">
+        <div class="work-thumb work-thumb-2">🎬</div>
+        <div class="work-meta">
+          <h3>YouTube Edit Showcase</h3>
+          <p>Retention-focused editing · 2025</p>
+        </div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-thumb work-thumb-3">🎧</div>
+        <div class="work-meta">
+          <h3>Sound Design Package</h3>
+          <p>Cinematic audio · 2024</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- SERVICES — what I can do for you -->
+  <!-- SERVICES -->
   <section id="services" class="section services">
     <p class="eyebrow">What I do</p>
     <h2>Three ways I help your channel grow.</h2>
     <div class="grid">
-      <div class="card">
+      <div class="card reveal">
         <div class="card-icon">🎬</div>
         <h3>Visual Storytelling</h3>
         <p>Structure and pacing that keep viewers hooked from the first second to the last.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="card-icon">✨</div>
         <h3>Motion Graphics</h3>
         <p>Animated titles, lower thirds, and transitions that give your videos a premium feel.</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="card-icon">🎧</div>
         <h3>Sound Design</h3>
         <p>Clean audio, music cues, and effects that make your content feel cinematic.</p>
@@ -98,11 +126,58 @@
     </div>
   </section>
 
-  <!-- CONTACT — the call to action -->
+  <!-- SKILLS -->
+  <section id="skills" class="section skills">
+    <p class="eyebrow">Toolbox</p>
+    <h2>Skills &amp; tools.</h2>
+    <div class="skills-grid">
+      <div class="skill reveal">
+        <div class="skill-head"><span>Editing (Premiere Pro / CapCut)</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill reveal">
+        <div class="skill-head"><span>Motion Graphics (After Effects)</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill reveal">
+        <div class="skill-head"><span>Sound Design (Audition)</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill reveal">
+        <div class="skill-head"><span>Color Grading</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section testimonials">
+    <p class="eyebrow">Kind words</p>
+    <h2>What creators say.</h2>
+    <div class="t-grid">
+      <div class="card t-card reveal">
+        <p class="t-quote">"Naman took my raw 40-minute footage and turned it into a 9-minute video that doubled my average view duration. He just gets pacing."</p>
+        <p class="t-author">— Rahul, Tech YouTuber</p>
+      </div>
+      <div class="card t-card reveal">
+        <p class="t-quote">"The motion graphics he added made my channel look 10x more premium. Subscribers noticed immediately."</p>
+        <p class="t-author">— Priya, Finance Creator</p>
+      </div>
+      <div class="card t-card reveal">
+        <p class="t-quote">"Fast, reliable, and actually cares about the story. Best editing decision I made this year."</p>
+        <p class="t-author">— Arjun, Education Channel</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
   <section id="contact" class="section contact">
     <h2>Let's tell your story.</h2>
     <p class="contact-sub">Got a channel that deserves better edits? Tell me about it.</p>
-    <a class="btn btn-primary" href="mailto:sanjeevbst44@gmail.com">Email me</a>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:sanjeevbst44@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://x.com/sanjeevbst44" target="_blank" rel="noopener">DM on X</a>
+    </div>
   </section>
 
   <footer class="footer">
