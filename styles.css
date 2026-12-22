@@ -168,6 +168,19 @@ a { color: inherit; text-decoration: none; }
 .story-signoff { color: var(--text) !important; font-weight: 600; }
 .story-signoff span { color: var(--accent); }
 
+/* ---------- TRACK RECORD ---------- */
+.track { border-top: 1px solid var(--line); }
+.track-grid { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 36px; }
+.track-note {
+  color: var(--muted);
+  margin-top: 30px;
+  font-size: 0.98rem;
+  text-align: center;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* ---------- WHY EDITING MATTERS ---------- */
 .why { border-top: 1px solid var(--line); }
 .why-grid { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 36px; }
@@ -212,6 +225,7 @@ a { color: inherit; text-decoration: none; }
   .story-grid { grid-template-columns: 5fr 7fr; }
   .grid { grid-template-columns: repeat(3, 1fr); }
   .why-grid { grid-template-columns: repeat(3, 1fr); }
+  .track-grid { grid-template-columns: repeat(3, 1fr); }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
