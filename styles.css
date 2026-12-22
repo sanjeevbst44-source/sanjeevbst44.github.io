@@ -11,6 +11,18 @@
   --max: 1060px;
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Apple Liquid Glass tokens */
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(22px) saturate(150%);
+  --glass-radius: 26px;
+  --glass-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 48px rgba(0, 0, 0, 0.35);
+  --glass-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 58%);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -55,10 +67,11 @@ a { color: inherit; text-decoration: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 8, 18, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 }
 .nav-inner {
   max-width: var(--max);
@@ -154,13 +167,25 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
 }
 .story-photo {
+  position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
-  background: var(--bg-soft);
-  border: 1px dashed var(--line);
+  border-radius: var(--glass-radius);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.story-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
 }
 .photo-placeholder { color: var(--muted); font-size: 1rem; }
 .story-text h2 { margin-bottom: 20px; }
@@ -189,10 +214,22 @@ a { color: inherit; text-decoration: none; }
 .services { border-top: 1px solid var(--line); }
 .grid { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 36px; }
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
   padding: 32px;
+  box-shadow: var(--glass-shadow);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
 }
 .card-icon { font-size: 2.2rem; margin-bottom: 16px; }
 .card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 10px; }
@@ -201,6 +238,24 @@ a { color: inherit; text-decoration: none; }
 /* ---------- SKILLS ---------- */
 .skills { border-top: 1px solid var(--line); }
 .skills-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 36px; }
+.skill {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  padding: 24px 26px;
+  box-shadow: var(--glass-shadow);
+}
+.skill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
+}
 .skill-head { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.98rem; font-weight: 500; }
 .skill-pct { color: var(--accent-2); font-weight: 600; }
 .skill-bar { height: 10px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
