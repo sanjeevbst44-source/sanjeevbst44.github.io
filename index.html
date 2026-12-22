@@ -52,8 +52,10 @@
   <!-- STORY -->
   <section id="story" class="section story">
     <div class="story-grid">
-      <div class="story-photo" id="photo-slot">
-        <div class="photo-placeholder">📷 Your photo here</div>
+      <div class="story-photo" id="photo-slot" role="button" tabindex="0" aria-label="Upload profile photo">
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" />
+        <div class="photo-placeholder" id="photoPlaceholder">📷 Tap to add your photo</div>
+        <p class="photo-error" id="photoError"></p>
       </div>
       <div class="story-text reveal">
         <p class="eyebrow">The story</p>
